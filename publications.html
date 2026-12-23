@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications · Abbas EL HAJJ</title>
+  <meta name="author" content="Abbas EL HAJJ">
+  <meta name="description" content="Conference paper, preprint and posters on model reduction and underground hydrogen storage, with links to EarthDoc, HAL and the SMAI poster.">
+  <link rel="canonical" href="https://abbaselhajj71.github.io/publications.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23287d99%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M5%2026%2013.8%206h4.4L27%2026h-4.7l-1.6-4.2h-9.4L9.7%2026Zm7.7-7.9h6.6L16%2010Z%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap menu" aria-label="Main navigation">
+      <a class="brand" href="index.html">Abbas EL HAJJ</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections">
+        <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul id="sections">
+        <li><a href="publications.html" aria-current="page">Contributions</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="cv.html">Resume</a></li>
+        <li><a href="misc.html">Miscellaneous</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap layout">
+    <!-- Colonne de gauche. Les liens et la courte biographie se règlent dans site.js. -->
+    <aside class="profile" aria-label="About Abbas EL HAJJ">
+      <a href="index.html" tabindex="-1" aria-hidden="true"><img class="portrait" src="portrait.jpg" width="600" height="600" alt=""></a>
+      <div class="identity">
+        <p class="name">Abbas EL HAJJ</p>
+        <p id="bio">Applied mathematics and scientific computing.</p>
+      </div>
+      <div class="profile-menu">
+        <button type="button" class="follow-button" aria-expanded="false" aria-controls="profiles">Follow</button>
+        <ul id="profiles"><li><a href="index.html#contact">Contact</a></li></ul>
+      </div>
+    </aside>
+
+    <!-- Début du contenu de cette page -->
+    <main id="main" class="wide" tabindex="-1">
+      <h1>Publications and presentations</h1>
+      <details class="overview">
+        <summary>Research overview</summary>
+        <div>
+          <p>Microbes in underground reservoirs can consume dissolved hydrogen. I study the equations that describe how fast they grow and how much hydrogen they consume.</p>
+          <p>We first compare a six-equation biodegradation model with simpler versions in a single cell. We also analyse why some numerical methods need very small time steps and how to keep concentrations nonnegative.</p>
+          <p>For the <a href="index.html#reservoir">3D example</a>, we couple a reduced model for dissolved hydrogen, sulfate and biomass to gas and water flow in <a href="https://github.com/arcaneframework/sharc">ShArc</a>.</p>
+          <p class="sources"><a href="https://theses.ifpen.fr/en/phd-student/abbas-el-hajj">PhD project at IFPEN</a> · <a href="research-references.bib" download>Data, software and methods (BibTeX)</a></p>
+        </div>
+      </details>
+
+      <!-- Les fichiers BibTeX donnent les références complètes. -->
+      <h2>Conference paper and oral presentation</h2>
+      <section class="reference" aria-labelledby="ecmor-paper">
+        <h3 id="ecmor-paper">Asymptotic reduction and numerical simulation of a planktonic-attached biodegradation model for underground hydrogen storage</h3>
+        <p>A. El Hajj <em>et al.</em><br>
+          <em>ECMOR 2026 Conference Proceedings</em>, EAGE, pp. 1–12. Porto, Portugal, September 2026.</p>
+        <p>We study microbes suspended in water and microbes attached to rock. Fast mass transfer and high biofilm density allow us to reduce six equations to three. We use the reduced model to simulate hydrogen consumption in a two-phase flow example.</p>
+        <p class="links"><a href="https://www.earthdoc.org/content/papers/10.3997/2214-4609.202637093">EarthDoc</a> / <a href="https://doi.org/10.3997/2214-4609.202637093">DOI 10.3997/2214-4609.202637093</a> / <a href="https://hal.science/hal-05752324">HAL</a> / <a href="ecmor-talk.pdf">Presentation slides (PDF)</a> / <a href="ecmor2026.bib" download>BibTeX</a></p>
+      </section>
+
+      <!-- Prépublication : « Hydrogen » suit le CV anglais. Le BibTeX reprend le titre du dépôt v1. -->
+      <h2>Preprint</h2>
+      <section class="reference" aria-labelledby="preprint">
+        <h3 id="preprint">Overview of critical mathematical properties in biogeochemical stiff differential systems for Underground Hydrogen Storage and benchmark of selected numerical integration schemes</h3>
+        <p>A. El Hajj <em>et al.</em><br>
+          <em>HAL preprint</em>, June 2026.</p>
+        <p>We analyse the nonnegativity, long-term behaviour and stiffness of microbial growth models. The analysis guides the choice of a time integrator that meets a prescribed accuracy at low computational cost.</p>
+        <p class="links"><a href="https://hal.science/hal-05669086">Read on HAL</a> / <a href="preprint2026.bib" download>BibTeX</a></p>
+      </section>
+
+      <!-- Posters : une entrée par présentation -->
+      <p><a href="misc.html#benchmark">How the cost of a local calculation scales up to a reservoir</a></p>
+      <h2>Conference posters</h2>
+      <section class="reference" aria-labelledby="ecmor-poster">
+        <h3 id="ecmor-poster">Asymptotic Reduction and Numerical Simulation of a Planktonic-attached Biodegradation Model for Underground Hydrogen Storage</h3>
+        <p>A. El Hajj <em>et al.</em><br>
+          <em>ECMOR workshop on underground hydrogen storage</em>. Porto, Portugal, 8 September 2026.</p>
+        <p class="links"><a href="https://hal.science/hal-05752247">Poster on HAL</a> / <a href="https://eage.eventsair.com/ecmor-2026/workshop">Workshop</a> / <a href="ecmor-poster2026.bib" download>BibTeX</a></p>
+        <figure class="pair">
+          <div>
+            <a class="plot" href="hydrogen.png" data-zoom="Hydrogen plume" data-description="Gas-phase hydrogen mole fraction at day 54. The vertical line marks the injection well.">
+              <img src="hydrogen.png" width="955" height="581" loading="lazy" alt="The gas-phase hydrogen mole fraction is highest near the injection well.">
+            </a>
+            <a class="plot" href="biomass.png" data-zoom="Attached biomass" data-description="Simulated distribution of attached biomass on day 54, after 50 days of injection and 4 days with the well shut in.">
+              <img src="biomass.png" width="843" height="521" loading="lazy" alt="The simulation shows attached biomass concentrated near the injection well.">
+            </a>
+          </div>
+          <figcaption>Gas-phase H₂ mole fraction and attached biomass on day 54 of the simulation. The two colour scales differ. Select a figure to enlarge it.</figcaption>
+        </figure>
+      </section>
+      <section class="reference" aria-labelledby="smai-poster">
+        <h3 id="smai-poster">Resolution of Stiff Differential Systems in Biogeochemical Modeling using Some Advanced Numerical Schemes</h3>
+        <p>A. El Hajj <em>et al.</em><br>
+          <em>SMAI 2025</em>. Carcans-Maubuisson, France, June 2025.</p>
+        <p class="links"><a href="https://smai2025.math.cnrs.fr/programme/soumission/62b3418a-2cd3-4756-85d6-09335fe76be3/presentation.pdf">Poster (PDF)</a> / <a href="https://hal.science/hal-05379973">HAL</a> / <a href="smai2025.bib" download>BibTeX</a></p>
+      </section>
+
+      <h2 id="seminars">Seminars and workshops</h2>
+      <section class="reference" aria-labelledby="ifpen-workshop">
+        <h3 id="ifpen-workshop">Microbial Activity in Underground Hydrogen Storage: Mathematical Analysis and Simulation</h3>
+        <p><strong>IFPEN workshop on biogeochemical modelling for gas storage and natural hydrogen</strong><br>
+          IFP Energies nouvelles, France · <time datetime="2026-07-21">21 July 2026</time></p>
+        <p>This talk covered the mathematical analysis of microbial reaction models and their coupling to a compositional flow simulator for underground hydrogen storage.</p>
+      </section>
+      <section class="reference" aria-labelledby="paradyse">
+        <h3 id="paradyse">Microbial Activity in Underground Hydrogen Storage: Mathematical Modeling and Numerical Simulation</h3>
+        <p><strong>PARADYSE team seminar</strong><br>
+          Inria Lille, France · <time datetime="2026-04-28">28 April 2026</time></p>
+        <p class="links"><a href="paradyse-talk.pdf">Slides (PDF)</a> / <a href="paradyse-programme.pdf">Seminar programme (PDF)</a></p>
+      </section>
+    </main>
+    <!-- Fin du contenu de cette page -->
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <a href="sitemap.html">Sitemap</a> · <a href="https://github.com/abbaselhajj71">GitHub</a>
+      <p>© <span class="year">2026</span> Abbas EL HAJJ. Layout inspired by <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

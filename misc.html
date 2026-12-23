@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miscellaneous · Abbas EL HAJJ</title>
+  <meta name="author" content="Abbas EL HAJJ">
+  <meta name="description" content="An interactive numerical stability experiment for a decaying concentration, and selected courses in scientific computing and machine learning.">
+  <link rel="canonical" href="https://abbaselhajj71.github.io/misc.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%225%22%20fill%3D%22%23287d99%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M5%2026%2013.8%206h4.4L27%2026h-4.7l-1.6-4.2h-9.4L9.7%2026Zm7.7-7.9h6.6L16%2010Z%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap menu" aria-label="Main navigation">
+      <a class="brand" href="index.html">Abbas EL HAJJ</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections">
+        <span class="sr">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul id="sections">
+        <li><a href="publications.html">Contributions</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="cv.html">Resume</a></li>
+        <li><a href="misc.html" aria-current="page">Miscellaneous</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="wrap layout">
+    <!-- Colonne de gauche. Les liens et la courte biographie se règlent dans site.js. -->
+    <aside class="profile" aria-label="About Abbas EL HAJJ">
+      <a href="index.html" tabindex="-1" aria-hidden="true"><img class="portrait" src="portrait.jpg" width="600" height="600" alt=""></a>
+      <div class="identity">
+        <p class="name">Abbas EL HAJJ</p>
+        <p id="bio">Applied mathematics and scientific computing.</p>
+      </div>
+      <div class="profile-menu">
+        <button type="button" class="follow-button" aria-expanded="false" aria-controls="profiles">Follow</button>
+        <ul id="profiles"><li><a href="index.html#contact">Contact</a></li></ul>
+      </div>
+    </aside>
+
+    <!-- Début du contenu de cette page -->
+    <main id="main" class="page" tabindex="-1">
+      <h1>Miscellaneous</h1>
+
+      <h2 id="experiment">Can a stable method predict a negative concentration?</h2>
+      <p>Suppose a concentration <var>y</var> starts at 1 and decays at a constant rate <var>λ</var> &gt; 0. The exact solution of <var>y</var>′ = −<var>λy</var> stays positive. A stable numerical method can still predict negative values.</p>
+
+      <div id="demo" hidden>
+        <p>Choose a time step <var>h</var> using the slider. Try RK3 with <var>hλ</var> = 2.40, then increase it to 2.60. Watch how the sign and magnitude change over eight steps.</p>
+        <fieldset class="controls">
+          <legend class="sr">Numerical method and step size</legend>
+          <label for="method">Method</label>
+          <select id="method">
+            <option value="rk3">Runge–Kutta (RK3)</option>
+            <option value="ros">Rosenbrock (ROS3P)</option>
+            <option value="magnus">Magnus3</option>
+            <option value="fe">Forward Euler</option>
+            <option value="be">Backward Euler</option>
+            <option value="radau">Radau IIA (order 3)</option>
+          </select>
+          <label for="step"><var>hλ</var> = <output id="step-value" for="step">2.40</output></label>
+          <input id="step" aria-label="Scaled time step h times lambda" type="range" min="0.10" max="3.20" step="0.01" value="2.40">
+        </fieldset>
+        <figure class="experiment">
+          <div class="legend"><span>Exact solution</span><span id="scheme-label">RK3</span></div>
+          <svg id="decay" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="graph-title" aria-describedby="graph-description">
+            <title id="graph-title">Numerical and exact solutions over eight time steps</title>
+            <desc id="graph-description"></desc>
+            <g id="axes"></g>
+            <g id="curves"></g>
+          </svg>
+          <figcaption id="result" aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+      </div>
+
+      <p>Each step multiplies the concentration by <var>R</var>(−<var>hλ</var>). When −1 &lt; <var>R</var> &lt; 0, the values shrink in magnitude but alternate in sign.</p>
+      <noscript><p>For RK3 with <var>hλ</var> = 2.40, the factor is −0.824. The first step is negative, yet the magnitude decreases at each step. Enable JavaScript to vary the step size.</p></noscript>
+
+      <h2 id="benchmark">Choosing a solver for reservoir simulations</h2>
+      <p>In a reservoir cell, microbes consume dissolved hydrogen and sulfate as they grow. Some concentrations change much faster than others. Our <a href="publications.html#preprint">analysis of the equations</a> shows how these time scales affect stability and why concentrations must remain nonnegative. The challenge is to keep the numerical solution stable and nonnegative at the lowest cost for a given accuracy.</p>
+      <p>I implemented four third-order methods in Python and adapted the time step where needed.</p>
+      <ul class="methods">
+        <li><strong>Runge–Kutta (RK3)</strong> uses a local <a href="https://doi.org/10.1007/978-3-642-05221-7" title="Hairer and Wanner (1996)">stability test</a> to limit the time step. If a trial step gives a negative concentration, the solver halves the step and tries again.</li>
+        <li><strong><a href="https://doi.org/10.1016/S0377-0427(99)00134-X" title="Hairer and Wanner (1999)">Radau IIA</a></strong> and <strong><a href="https://doi.org/10.1023/A:1021900219772" title="Lang and Verwer (2001)">Rosenbrock (ROS3P)</a></strong> are A-stable. In the decay example, they remain stable for any step size. Both still use the step-halving rule in the microbial model to avoid negative concentrations.</li>
+        <li><strong><a href="https://doi.org/10.1051/m2an/2022042" title="Blanes, Iserles and Macnamara (2022)">Magnus3</a></strong> preserves nonnegativity by construction for these models.</li>
+      </ul>
+      <figure>
+        <a class="plot" href="work-precision.png" data-zoom="Accuracy and computation time" data-description="Runtime versus scaled final error for four methods and three microbial growth models.">
+          <img src="work-precision.png" width="1228" height="1423" loading="lazy" alt="Accuracy and runtime of RK3, Radau IIA, ROS3P and Magnus3 for three microbial growth models.">
+        </a>
+        <figcaption>Measured time and error for four methods on three microbial growth models. At a given error, a lower point means a faster calculation.</figcaption>
+      </figure>
+      <p class="sources"><a href="https://hal.science/hal-05669086">Read the preprint on HAL</a> · <a href="research-references.bib" download>Method references (BibTeX)</a></p>
+
+      <h2 id="reservoir-cost">From one cell to a reservoir</h2>
+      <p>Suppose a method saves <span id="saving-static">one second</span><select id="saving" aria-label="CPU time saved per local solve" hidden>
+        <option value="0.001">1 millisecond</option>
+        <option value="0.01">10 milliseconds</option>
+        <option value="0.1">0.1 seconds</option>
+        <option value="1" selected>1 second</option>
+      </select> per cell at the same accuracy. One calculation per cell would save the following amounts of CPU time.</p>
+      <ul class="savings" aria-live="polite" aria-atomic="true">
+        <li><strong data-cell-count="44652">12.4 CPU-hours</strong> for the 44,652 cells in the <a href="index.html#reservoir">ShArc example</a>.</li>
+        <li><strong data-cell-count="1000000">277.8 CPU-hours (11.6 days)</strong> for a grid of one million cells.</li>
+      </ul>
+      <p class="cpu-note">These are hypothetical savings in total CPU time. The elapsed time on a parallel computer depends on how the work is distributed across cores.</p>
+      <p>The four methods above were tested on the local equations. In the <a href="index.html#reservoir">3D simulation</a>, a fourth-order Runge–Kutta method (RK4) advances the microbial reactions between flow calculations.</p>
+
+      <h2 id="training">Further training</h2>
+      <ul class="history">
+        <li><strong>Modern C++ for engineering (C++11/14/17)</strong> · IFPEN, 21 hours, 30 November–2 December 2026.</li>
+        <li><strong><a href="https://www.coursera.org/specializations/machine-learning-introduction">Machine Learning Specialization</a></strong> · Stanford Online and DeepLearning.AI, Coursera, October 2026. <a class="credential" href="https://lnkd.in/dq48_JMj" aria-label="Machine Learning Specialization certificate">Certificate</a></li>
+        <li><strong><a href="https://replications.sciencesconf.org/">Reproducibility in Scientific Computing</a></strong> · CNRS national training programme, July 2025.</li>
+        <li><strong><a href="https://www.coursera.org/learn/computers-waves-simulations">Computers, Waves, Simulations: A Practical Introduction to Numerical Methods using Python</a></strong> · LMU Munich, Coursera, October 2022. <a class="credential" href="https://coursera.org/share/0b9bbb5fa591d8d4797773d2cc306453" aria-label="Computers, Waves, Simulations certificate">Certificate</a></li>
+      </ul>
+    </main>
+    <!-- Fin du contenu de cette page -->
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <a href="sitemap.html">Sitemap</a> · <a href="https://github.com/abbaselhajj71">GitHub</a>
+      <p>© <span class="year">2026</span> Abbas EL HAJJ. Layout inspired by <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
